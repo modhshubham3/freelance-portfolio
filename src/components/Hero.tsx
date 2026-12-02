@@ -5,7 +5,7 @@ const stats = [
   { value: "~700", label: "vehicles live-tracked on a platform I develop" },
   { value: "~6M", label: "GPS packets ingested every day" },
   { value: "3", label: "government transport authorities served" },
-  { value: "2.5+", label: "years shipping production code" },
+  { value: "2+", label: "years shipping production code" },
 ];
 
 export default function Hero() {
