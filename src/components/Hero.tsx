@@ -1,4 +1,4 @@
-import { btnDarkGhostCls, btnPrimaryCls, WHATSAPP_URL } from "./ui";
+import { btnGhostCls, btnPrimaryCls, WHATSAPP_URL } from "./ui";
 import TrackedLink from "./TrackedLink";
 
 const stats = [
@@ -8,67 +8,96 @@ const stats = [
   { value: "2+", label: "years shipping production code" },
 ];
 
+// Decorative tiles: tilt, colour and float delay are per tile.
+const tiles = [
+  { glyph: "</>", cls: "bg-tile-violet text-white", r: "-8deg", delay: "0s" },
+  { glyph: "₹", cls: "bg-tile-yellow text-ink", r: "6deg", delay: "0.8s" },
+  { glyph: "→", cls: "bg-tile-ink text-white", r: "-4deg", delay: "1.6s" },
+  { glyph: "2+", cls: "border-2 border-ink bg-panel text-ink", r: "9deg", delay: "2.4s" },
+];
+
 export default function Hero() {
   return (
-    <header className="dot-grid">
-      <div className="mx-auto grid max-w-[1080px] grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-center gap-12 px-7 pb-[76px] pt-[84px] max-[900px]:grid-cols-1">
-        <div>
-          <div className="rise rise-1 font-mono text-[12.5px] uppercase tracking-[0.2em] text-dark-accent">
-            Freelance .NET &amp; Full-Stack Developer · Ahmedabad, India · Remote worldwide
+    <header>
+      <div className="mx-auto max-w-[1080px] px-7 pb-10 pt-[76px] max-[640px]:pt-12">
+        <div className="rise rise-1 font-mono text-[12.5px] uppercase tracking-[0.2em] text-accent">
+          Freelance .NET &amp; Full-Stack Developer · Ahmedabad, India · Remote worldwide
+        </div>
+        <h1 className="rise rise-2 mt-6 max-w-[15ch] text-balance font-display text-[clamp(44px,8.2vw,104px)] font-extrabold leading-[0.98] tracking-[-0.035em] max-[640px]:max-w-none">
+          Stores, apps &amp; APIs that ship on time —{" "}
+          <span className="font-serif font-normal italic tracking-[-0.01em] text-accent">
+            and stay fast after launch.
+          </span>
+        </h1>
+
+        <div className="mt-10 grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-end gap-10 max-[900px]:grid-cols-1">
+          <div>
+            <p className="rise rise-3 max-w-[54ch] text-[18.5px] text-muted">
+              I&rsquo;m Shubham, a full-stack developer from India. By day I keep a live platform
+              tracking ~700 city buses running in production — your project gets the same
+              discipline: clear scope, weekly demos, and code that doesn&rsquo;t fall over after
+              handover.
+            </p>
+            <div className="rise rise-4 mt-8 flex flex-wrap gap-3.5">
+              <a href="#contact" className={btnPrimaryCls}>
+                Start a project →
+              </a>
+              <TrackedLink
+                event="whatsapp_click"
+                where="hero"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnGhostCls}
+              >
+                WhatsApp me
+              </TrackedLink>
+              <a href="#projects" className={btnGhostCls}>
+                See projects
+              </a>
+            </div>
+            <div className="rise rise-5 mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[12.5px] text-muted">
+              <span>✓ Replies within 24 hours</span>
+              <span>✓ IST — overlaps EU afternoons &amp; US East mornings</span>
+              <span>✓ Fixed-price or hourly</span>
+            </div>
           </div>
-          <h1 className="rise rise-2 mt-6 text-balance font-display text-[clamp(38px,5.6vw,64px)] font-extrabold leading-[1.06] text-dark-ink">
-            Web apps, APIs, and dashboards that ship on time —{" "}
-            <span className="text-dark-accent">and stay fast after launch.</span>
-          </h1>
-          <p className="rise rise-3 mt-6 max-w-[56ch] text-[18px] text-dark-muted">
-            I&rsquo;m Shubham, a full-stack developer from India. By day I keep a
-            live platform tracking ~700 city buses running in production — your
-            project gets the same discipline: clear scope, weekly demos, and
-            code that doesn&rsquo;t fall over after handover.
-          </p>
-          <div className="rise rise-4 mt-9 flex flex-wrap gap-3.5">
-            <a href="#contact" className={btnPrimaryCls}>
-              Start a project →
-            </a>
-            <TrackedLink
-              event="whatsapp_click"
-              where="hero"
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={btnDarkGhostCls}
-            >
-              WhatsApp me
-            </TrackedLink>
-            <a href="#services" className={btnDarkGhostCls}>
-              See services
-            </a>
-          </div>
-          <div className="rise rise-4 mt-10 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[12.5px] text-dark-muted">
-            <span>✓ Replies within 24 hours</span>
-            <span>✓ IST — overlaps EU afternoons &amp; US East mornings</span>
-            <span>✓ Fixed-price or hourly</span>
+
+          <div
+            aria-hidden="true"
+            className="rise rise-4 flex justify-end gap-3.5 pb-3 max-[900px]:justify-start max-[900px]:pt-4"
+          >
+            {tiles.map((t) => (
+              <div
+                key={t.glyph}
+                className={`float-tile flex h-[104px] w-[104px] items-center justify-center rounded-[22px] font-mono text-[28px] font-semibold shadow-card max-[640px]:h-[72px] max-[640px]:w-[72px] max-[640px]:text-[20px] ${t.cls}`}
+                style={{ "--r": t.r, animationDelay: t.delay, transform: `rotate(${t.r})` } as React.CSSProperties}
+              >
+                {t.glyph}
+              </div>
+            ))}
           </div>
         </div>
+      </div>
 
-        <aside className="rise rise-3 rounded-2xl border border-dark-line bg-dark-panel p-7 max-[900px]:max-w-[440px]">
+      <div className="mx-auto max-w-[1080px] px-7 pb-[72px]">
+        <aside className="rise rise-5 rounded-3xl bg-dark p-8 text-dark-ink max-[640px]:p-6">
           <div className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-dark-accent">
             Production background — my day job
           </div>
-          <dl className="mt-5 grid gap-5">
+          <dl className="mt-6 grid grid-cols-4 gap-6 max-[900px]:grid-cols-2">
             {stats.map((s) => (
-              <div key={s.label} className="flex items-baseline gap-4">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="min-w-[86px] font-display text-[30px] font-bold tabular-nums text-dark-ink">
+              <div key={s.label}>
+                <dd className="font-display text-[clamp(30px,4vw,44px)] font-extrabold tabular-nums tracking-tight">
                   {s.value}
                 </dd>
-                <dd className="text-[14.5px] leading-snug text-dark-muted">{s.label}</dd>
+                <dt className="mt-1 text-[14px] leading-snug text-dark-muted">{s.label}</dt>
               </div>
             ))}
           </dl>
           <p className="mt-6 border-t border-dark-line pt-4 text-[13px] text-dark-muted">
-            Enterprise transit platforms (ITMS) for Indian transport authorities
-            — shown as background; client work stays confidential.{" "}
+            Enterprise transit platforms (ITMS) for Indian transport authorities — shown as
+            background; client work stays confidential.{" "}
             <a
               href="https://www.linkedin.com/in/shubham-modh-26a23021b"
               target="_blank"

@@ -18,7 +18,7 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0d1526",
+          background: "#100e24",
           padding: "66px 72px",
           position: "relative",
         }}
@@ -43,7 +43,7 @@ export default function Image() {
               width: 12,
               height: 12,
               borderRadius: 999,
-              background: "#93a8ff",
+              background: "#b5a6ff",
               display: "flex",
             }}
           />
@@ -51,7 +51,7 @@ export default function Image() {
             style={{
               fontSize: 22,
               letterSpacing: 4,
-              color: "#9fb2c8",
+              color: "#aaa6c8",
               textTransform: "uppercase",
             }}
           >
@@ -60,21 +60,21 @@ export default function Image() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 40, color: "#93a8ff", lineHeight: 1.2 }}>
+          <div style={{ fontSize: 40, color: "#b5a6ff", lineHeight: 1.2 }}>
             Freelance .NET &amp; full-stack developer
           </div>
           <div
             style={{
               fontSize: 96,
               fontWeight: 700,
-              color: "#edf1f7",
+              color: "#f1effa",
               lineHeight: 1.05,
               marginTop: 10,
             }}
           >
             Shubham Modh
           </div>
-          <div style={{ fontSize: 30, color: "#9fb2c8", marginTop: 16, lineHeight: 1.35 }}>
+          <div style={{ fontSize: 30, color: "#aaa6c8", marginTop: 16, lineHeight: 1.35 }}>
             Built with the discipline of running live production systems.
           </div>
         </div>
@@ -87,8 +87,8 @@ export default function Image() {
                 style={{
                   display: "flex",
                   fontSize: 21,
-                  color: "#edf1f7",
-                  border: "1px solid #243450",
+                  color: "#f1effa",
+                  border: "1px solid #2c2850",
                   borderRadius: 999,
                   padding: "9px 20px",
                   flexShrink: 0,
@@ -100,7 +100,7 @@ export default function Image() {
             ))}
           </div>
           <div
-            style={{ fontSize: 22, color: "#9fb2c8", display: "flex", flexShrink: 0, whiteSpace: "nowrap", marginLeft: 24 }}
+            style={{ fontSize: 22, color: "#aaa6c8", display: "flex", flexShrink: 0, whiteSpace: "nowrap", marginLeft: 24 }}
           >
             shubham-builds-eight.vercel.app
           </div>

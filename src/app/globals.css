@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
-/* ── Freelance site: one committed light look with dark bands ── */
+/* ── Freelance site: paper-and-ink light look, violet accent, dark contact band ── */
 :root {
-  --bg: #f5f7fa;
+  --bg: #f6f5fb;
   --panel: #ffffff;
-  --ink: #0f1a2a;
-  --muted: #4d6075;
-  --accent: #2946e6;
-  --accent-soft: #e8ecfb;
+  --ink: #12102b;
+  --muted: #55536f;
+  --accent: #5b3fe0;
+  --accent-soft: #ece8ff;
   --accent-contrast: #ffffff;
-  --line: #dce3ec;
-  --chip-bg: #eef2f7;
-  --ok: #16825d;
-  --ok-glow: rgba(22, 130, 93, 0.35);
-  --dark: #0d1526;
-  --dark-panel: #131e33;
-  --dark-ink: #edf1f7;
-  --dark-muted: #9fb2c8;
-  --dark-line: #243450;
-  --dark-accent: #93a8ff;
-  --nav-bg: rgba(245, 247, 250, 0.88);
-  --shadow: 0 1px 2px rgba(15, 26, 42, 0.05), 0 10px 30px rgba(15, 26, 42, 0.07);
-  --shadow-hover: 0 2px 4px rgba(15, 26, 42, 0.07), 0 16px 44px rgba(15, 26, 42, 0.13);
+  --line: #e1def0;
+  --chip-bg: #efedf8;
+  --ok: #0f8f6e;
+  --ok-glow: rgba(15, 143, 110, 0.35);
+  --dark: #100e24;
+  --dark-panel: #1a1736;
+  --dark-ink: #f1effa;
+  --dark-muted: #aaa6c8;
+  --dark-line: #2c2850;
+  --dark-accent: #b5a6ff;
+  --nav-bg: rgba(246, 245, 251, 0.88);
+  /* tile colours for the project cards (each pair is checked for text contrast) */
+  --tile-violet: #6b4eff;
+  --tile-yellow: #ffc93c;
+  --tile-teal: #19c3b0;
+  --tile-ink: #12102b;
+  --shadow: 0 1px 2px rgba(18, 16, 43, 0.05), 0 10px 30px rgba(18, 16, 43, 0.07);
+  --shadow-hover: 0 2px 4px rgba(18, 16, 43, 0.07), 0 16px 44px rgba(18, 16, 43, 0.14);
   color-scheme: light;
 }
 
@@ -42,9 +47,14 @@
   --color-dark-muted: var(--dark-muted);
   --color-dark-line: var(--dark-line);
   --color-dark-accent: var(--dark-accent);
-  --font-display: var(--font-bricolage), "Arial Black", Arial, sans-serif;
-  --font-sans: var(--font-figtree), "Segoe UI", Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), Consolas, monospace;
+  --color-tile-violet: var(--tile-violet);
+  --color-tile-yellow: var(--tile-yellow);
+  --color-tile-teal: var(--tile-teal);
+  --color-tile-ink: var(--tile-ink);
+  --font-display: var(--font-inter-tight), "Segoe UI", Arial, sans-serif;
+  --font-sans: var(--font-inter-tight), "Segoe UI", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), Consolas, monospace;
   --shadow-card: var(--shadow);
   --animate-pulse-dot: pulse-dot 2.2s ease-out infinite;
 }
@@ -53,6 +63,11 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* The sticky nav must not cover a section heading after an in-page jump. */
+section[id] {
+  scroll-margin-top: 64px;
 }
 
 @keyframes pulse-dot {
@@ -76,6 +91,38 @@
     transform: none;
   }
 }
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 2deg));
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .rise {
@@ -85,6 +132,23 @@
   .rise-2 { animation-delay: 0.15s; }
   .rise-3 { animation-delay: 0.25s; }
   .rise-4 { animation-delay: 0.35s; }
+  .rise-5 { animation-delay: 0.45s; }
+
+  .float-tile {
+    animation: float 6s ease-in-out infinite;
+  }
+  .marquee-track {
+    animation: marquee 34s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .project-dialog[open] {
+    animation: dialog-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .project-dialog[open]::backdrop {
+    animation: backdrop-in 0.3s ease both;
+  }
 }
 
 /* Card lift on hover (interaction feedback — not gated) */
@@ -119,9 +183,15 @@
   }
 }
 
-/* Subtle dot grid for dark bands */
+/* Subtle dot grid for the dark contact band */
 .dot-grid {
   background:
-    radial-gradient(circle at 1px 1px, rgba(147, 168, 255, 0.13) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(circle at 1px 1px, rgba(181, 166, 255, 0.14) 1px, transparent 1.6px) 0 0 / 26px 26px,
     var(--dark);
+}
+
+/* Project dialog */
+.project-dialog::backdrop {
+  background: rgba(18, 16, 43, 0.62);
+  backdrop-filter: blur(4px);
 }

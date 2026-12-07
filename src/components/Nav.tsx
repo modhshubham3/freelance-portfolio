@@ -1,9 +1,9 @@
 import MobileMenu from "./MobileMenu";
 
 const sections = [
-  { no: "", label: "Services", href: "#services" },
-  { no: "", label: "Work", href: "#work" },
   { no: "", label: "Projects", href: "#projects" },
+  { no: "", label: "Services", href: "#services" },
+  { no: "", label: "Production", href: "#work" },
   { no: "", label: "Process", href: "#process" },
   { no: "", label: "Ways to work", href: "#engagement" },
   { no: "", label: "FAQ", href: "#faq" },
@@ -25,7 +25,7 @@ export default function Nav() {
         <a href="#main" className="font-display text-[20px] font-bold text-ink no-underline">
           Shubham Modh<span className="text-accent">.</span>
         </a>
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 max-[520px]:hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
           <span className="h-2 w-2 rounded-full bg-ok motion-safe:animate-pulse-dot" />
           <span className="max-[640px]:hidden">Available for projects</span>
           <span className="hidden max-[640px]:inline">Available</span>
