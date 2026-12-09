@@ -10,7 +10,7 @@ export default function MobileMenu({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative hidden max-[860px]:block">
+    <div className="relative hidden max-[960px]:block">
       <button
         type="button"
         aria-label="Open section menu"

@@ -55,6 +55,24 @@ export const viewport: Viewport = {
   themeColor: "#f6f5fb",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Shubham Modh — Freelance .NET & Full-Stack Developer",
+  url: "https://shubham-builds-eight.vercel.app",
+  email: "mailto:modhshubham3@gmail.com",
+  telephone: "+91 81280 27890",
+  areaServed: "Worldwide",
+  address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
+  founder: {
+    "@type": "Person",
+    name: "Shubham Modh",
+    jobTitle: "Full-Stack .NET Developer",
+    sameAs: ["https://github.com/modhshubham3", "https://shubham-modh.vercel.app"],
+  },
+  knowsAbout: ["ASP.NET Core", "Angular", "Next.js", "PostgreSQL", "REST APIs", "Real-time dashboards", "GPS and fleet tracking"],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -62,6 +80,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interTight.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <body className="bg-bg font-sans text-[17px] leading-[1.6] text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <Analytics />
         <SpeedInsights />

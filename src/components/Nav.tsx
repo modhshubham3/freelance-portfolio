@@ -21,30 +21,31 @@ export default function Nav() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-[64px] max-w-[1080px] items-center gap-6 px-7 max-[380px]:gap-3">
-        <a href="#main" className="font-display text-[20px] font-bold text-ink no-underline">
+      <div className="mx-auto flex h-[64px] max-w-[1180px] items-center gap-6 px-7 max-[480px]:gap-3 max-[480px]:px-4">
+        <a href="#main" className="whitespace-nowrap font-display text-[20px] font-bold max-[480px]:text-[17px] text-ink no-underline">
           Shubham Modh<span className="text-accent">.</span>
         </a>
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 max-[520px]:hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+        <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-panel px-3 py-1 max-[1180px]:hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
           <span className="h-2 w-2 rounded-full bg-ok motion-safe:animate-pulse-dot" />
           <span className="max-[640px]:hidden">Available for projects</span>
           <span className="hidden max-[640px]:inline">Available</span>
         </span>
-        <div className="ml-auto flex items-center gap-[20px] max-[380px]:gap-2.5">
+        <div className="ml-auto flex items-center gap-[20px] max-[480px]:gap-2.5">
           {sections.map((s) => (
             <a
               key={s.href}
               href={s.href}
-              className="text-[14.5px] font-medium text-ink no-underline transition-colors duration-200 hover:text-accent max-[860px]:hidden"
+              className="whitespace-nowrap text-[14.5px] font-medium text-ink no-underline transition-colors duration-200 hover:text-accent max-[960px]:hidden"
             >
               {s.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-[18px] py-[9px] text-[14px] font-bold text-accent-contrast no-underline transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] bg-accent px-[18px] max-[480px]:px-3.5 py-[9px] text-[14px] font-bold text-accent-contrast no-underline transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
           >
-            Start a project
+            <span className="max-[420px]:hidden">Start a project</span>
+            <span className="hidden max-[420px]:inline">Let&rsquo;s talk</span>
           </a>
           <MobileMenu sections={sections} />
         </div>

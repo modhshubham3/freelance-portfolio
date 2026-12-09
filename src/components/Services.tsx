@@ -54,7 +54,7 @@ export default function Services() {
           title="What I can build for you."
           sub="Every engagement ends with working software, source code you own, and documentation — not a half-finished repo."
         />
-        <div className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
+        <div className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5 [&>*:last-child]:col-span-full">
           {services.map((s, i) => (
             <div
               key={s.name}
