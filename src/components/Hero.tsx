@@ -1,11 +1,12 @@
 import { btnGhostCls, btnPrimaryCls, WHATSAPP_URL } from "./ui";
 import TrackedLink from "./TrackedLink";
+import { EXPERIENCE_LABEL, FULLTIME_LABEL } from "./lib/experience";
 
 const stats = [
   { value: "~700", label: "vehicles live-tracked on a platform I develop" },
   { value: "~6M", label: "GPS packets ingested every day" },
   { value: "3", label: "government transport authorities served" },
-  { value: "2+", label: "years shipping production code" },
+  { value: EXPERIENCE_LABEL, label: `years of experience (${FULLTIME_LABEL} full-time + 7 mo internship)` },
 ];
 
 // Decorative tiles: tilt, colour and float delay are per tile.
@@ -13,7 +14,7 @@ const tiles = [
   { glyph: "</>", cls: "bg-tile-violet text-white", r: "-8deg", delay: "0s" },
   { glyph: "₹", cls: "bg-tile-yellow text-ink", r: "6deg", delay: "0.8s" },
   { glyph: "→", cls: "bg-tile-ink text-white", r: "-4deg", delay: "1.6s" },
-  { glyph: "2+", cls: "border-2 border-ink bg-panel text-ink", r: "9deg", delay: "2.4s" },
+  { glyph: EXPERIENCE_LABEL, cls: "border-2 border-ink bg-panel text-ink", r: "9deg", delay: "2.4s" },
 ];
 
 export default function Hero() {
