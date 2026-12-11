@@ -57,6 +57,21 @@ export default function Hero() {
                 See projects
               </a>
             </div>
+            <TrackedLink
+              event="stadium_open"
+              where="hero"
+              href="https://stadium-3d-demo.vercel.app"
+              target="_blank"
+              rel="noopener"
+              className="rise rise-4 mt-6 inline-flex max-w-full items-center gap-3.5 rounded-2xl border-2 border-ink bg-tile-yellow px-5 py-3.5 text-ink no-underline shadow-card transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <span aria-hidden="true" className="text-[26px] leading-none">🏏</span>
+              <span className="flex min-w-0 flex-col text-left">
+                <span className="text-[16.5px] font-extrabold">See my work in a 3D stadium</span>
+                <span className="text-[13.5px]">I&rsquo;m in the dugout, my projects are on the big screens, and a match is on. Built with three.js.</span>
+              </span>
+              <span aria-hidden="true" className="ml-1 text-[20px]">→</span>
+            </TrackedLink>
             <div className="rise rise-5 mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[12.5px] text-muted">
               <span>✓ Replies within 24 hours</span>
               <span>✓ IST — overlaps EU afternoons &amp; US East mornings</span>
