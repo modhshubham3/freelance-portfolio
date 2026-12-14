@@ -1,0 +1,61 @@
+name: Android app
+
+# Builds the stadium app (android/). On a pull request it only proves the app compiles.
+# On main it publishes the APK and version.json to public/app; that commit deploys the site,
+# and installed apps offer the update on their next launch.
+on:
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          CODE=$GITHUB_RUN_NUMBER
+          echo "CODE=$CODE" >> "$GITHUB_ENV"
+          gradle --no-daemon assembleRelease -PvCode="$CODE" -PvName="1.$CODE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stadium-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish APK to the site
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p public/app
+          cp android/app/build/outputs/apk/release/app-release.apk public/app/ShubhamBuilds-Stadium.apk
+          NOTE=$(git log -1 --pretty=%s | tr -d '"\\' | cut -c1-140)
+          printf '{\n  "versionCode": %s,\n  "versionName": "1.%s",\n  "notes": "%s",\n  "url": "https://shubham-builds-eight.vercel.app/app/ShubhamBuilds-Stadium.apk"\n}\n' \
+            "$CODE" "$CODE" "$NOTE" > public/app/version.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/app
+          git commit -m "Publish Android app build $CODE"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

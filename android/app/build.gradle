@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+// Signed with a fixed keystore that is committed on purpose (same as the Friday app): every CI build then carries
+// the same signature, so the in-app update installs over the old app. It only signs this public web wrapper.
+
+android {
+    namespace "com.shubhambuilds.stadium"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.shubhambuilds.stadium"
+        minSdk 24
+        targetSdk 35
+        versionCode (project.findProperty("vCode") ?: "1").toInteger()
+        versionName (project.findProperty("vName") ?: "1.0")
+    }
+    signingConfigs {
+        release {
+            storeFile file("stadium.keystore")
+            storePassword "shubhambuilds"
+            keyAlias "stadium"
+            keyPassword "shubhambuilds"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
