@@ -41,13 +41,19 @@ export default function Nav() {
             </a>
           ))}
           <a
+            href="/stadium/"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-3.5 py-[7px] text-[13.5px] font-semibold text-ink no-underline transition-colors duration-200 hover:border-accent hover:text-accent max-[560px]:hidden"
+          >
+            3D stadium <span aria-hidden="true">✦</span>
+          </a>
+          <a
             href="#contact"
             className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] bg-accent px-[18px] max-[480px]:px-3.5 py-[9px] text-[14px] font-bold text-accent-contrast no-underline transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
           >
             <span className="max-[420px]:hidden">Start a project</span>
             <span className="hidden max-[420px]:inline">Let&rsquo;s talk</span>
           </a>
-          <MobileMenu sections={sections} />
+          <MobileMenu sections={[...sections, { no: "", label: "3D stadium ✦", href: "/stadium/" }]} />
         </div>
       </div>
     </nav>

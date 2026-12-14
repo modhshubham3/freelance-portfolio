@@ -56,6 +56,9 @@ export default function Hero() {
               <a href="#projects" className={btnGhostCls}>
                 See projects
               </a>
+              <a href="/stadium/" className={btnGhostCls}>
+                Walk the 3D stadium ✦
+              </a>
             </div>
             <div className="rise rise-5 mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[12.5px] text-muted">
               <span>✓ Replies within 24 hours</span>

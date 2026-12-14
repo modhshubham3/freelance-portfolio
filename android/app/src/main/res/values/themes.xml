@@ -1,0 +1,10 @@
+<resources>
+    <!-- same dark as the stadium's loading screen, so opening the app never flashes white -->
+    <style name="StadiumTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/stadium_bg</item>
+        <item name="android:statusBarColor">@color/stadium_bg</item>
+        <item name="android:navigationBarColor">@color/stadium_bg</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="stadium_bg">#0E1116</color>
+</resources>
