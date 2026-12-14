@@ -2,9 +2,29 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { projects, toneClass, type Project } from "@/data/projects";
+import { projects, toneClass, type Project, type Shot } from "@/data/projects";
 import Reveal from "./Reveal";
 import { btnPrimaryCls, Chip, SectionHead } from "./ui";
+
+// a screenshot in a browser frame (desktop) or a phone frame
+function Framed({ s, sizes, priority }: { s: Shot; sizes: string; priority?: boolean }) {
+  if (s.phone)
+    return (
+      <div className="mx-auto w-[min(46%,220px)] overflow-hidden rounded-[26px] border-[6px] border-[#111] bg-[#111] shadow-[0_18px_40px_rgba(0,0,0,0.3)]">
+        <Image src={s.src} width={s.width} height={s.height} alt={s.alt} sizes="220px" priority={priority} className="block h-auto w-full rounded-[20px]" />
+      </div>
+    );
+  return (
+    <div className="overflow-hidden rounded-xl border border-black/15 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.25)]">
+      <div className="flex gap-1.5 bg-[#ececf3] px-3 py-2" aria-hidden="true">
+        <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
+        <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
+        <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
+      </div>
+      <Image src={s.src} width={s.width} height={s.height} alt={s.alt} sizes={sizes} priority={priority} className="block h-auto w-full" />
+    </div>
+  );
+}
 
 function Tile({ p, index, onOpen }: { p: Project; index: number; onOpen: () => void }) {
   return (
@@ -22,14 +42,9 @@ function Tile({ p, index, onOpen }: { p: Project; index: number; onOpen: () => v
         </span>
       </div>
 
-      {p.shot ? (
-        <div className="mt-6 overflow-hidden rounded-xl border border-black/15 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.25)]">
-          <div className="flex gap-1.5 bg-[#ececf3] px-3 py-2" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
-            <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
-            <span className="h-2 w-2 rounded-full bg-[#c9c9d6]" />
-          </div>
-          <Image src={p.shot.src} width={p.shot.width} height={p.shot.height} alt={p.shot.alt} className="block h-auto w-full" />
+      {p.shots?.length ? (
+        <div className="mt-6">
+          <Framed s={p.shots[0]} sizes="(max-width: 760px) 100vw, 480px" />
         </div>
       ) : (
         <div
@@ -87,6 +102,23 @@ function Story({ p, onClose }: { p: Project; onClose: () => void }) {
         </dl>
 
         <p className="mt-6 max-w-[60ch] font-serif text-[clamp(22px,2.6vw,28px)] leading-[1.3]">{p.summary}</p>
+
+        {p.shots?.length ? (
+          <>
+            <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Screenshots</h4>
+            <div className="mt-3 grid grid-cols-2 items-start gap-4 max-[640px]:grid-cols-1">
+              {p.shots.map((s) => (
+                <figure key={s.src} className="m-0">
+                  <a href={s.src} target="_blank" rel="noopener" aria-label={`${s.alt} (opens the full-size image)`} className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                    <Framed s={s} sizes="(max-width: 640px) 100vw, 440px" />
+                  </a>
+                  <figcaption className="mt-2 text-center text-[13px] text-muted">{s.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-3 text-[12.5px] text-muted">Real screens of the app, shown with made-up demo data.</p>
+          </>
+        ) : null}
 
         <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">What I built</h4>
         <ul className="mt-3 grid list-none gap-2.5">
