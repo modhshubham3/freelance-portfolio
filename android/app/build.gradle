@@ -10,8 +10,8 @@ android {
         applicationId "com.shubhambuilds.stadium"
         minSdk 24
         targetSdk 35
-        versionCode (project.findProperty("vCode") ?: "1").toInteger()
-        versionName (project.findProperty("vName") ?: "1.0")
+        versionCode = (project.findProperty("vCode") ?: "1").toString().toInteger()
+        versionName = (project.findProperty("vName") ?: "1.0").toString()
     }
     signingConfigs {
         release {
